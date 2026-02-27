@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaitanya | Portfolio</title>
+
+<style>
+:root{
+  --bg:#f4f6f9;
+  --text:#222;
+  --primary:#4f46e5;
+  --card:#ffffff;
+}
+
+body.dark{
+  --bg:#111827;
+  --text:#f3f4f6;
+  --card:#1f2937;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  scroll-behavior:smooth;
+  transition:0.3s;
+}
+
+header{
+  position:fixed;
+  width:100%;
+  top:0;
+  background:var(--card);
+  padding:15px 50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:1000;
+}
+
+header h1{
+  color:var(--primary);
+}
+
+nav a{
+  margin:0 15px;
+  text-decoration:none;
+  color:var(--text);
+  font-weight:500;
+}
+
+nav a:hover{
+  color:var(--primary);
+}
+
+.toggle-btn{
+  cursor:pointer;
+  background:var(--primary);
+  color:white;
+  padding:6px 12px;
+  border-radius:20px;
+  border:none;
+}
+
+section{
+  padding:120px 10%;
+  min-height:100vh;
+}
+
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.hero-text h2{
+  font-size:40px;
+}
+
+.hero-text span{
+  color:var(--primary);
+}
+
+.btn{
+  margin-top:20px;
+  padding:10px 20px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+
+.card{
+  background:var(--card);
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  margin:15px 0;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.filter-btns{
+  margin-bottom:20px;
+}
+
+.filter-btns button{
+  margin-right:10px;
+  padding:6px 12px;
+  border:none;
+  cursor:pointer;
+  border-radius:20px;
+  background:var(--primary);
+  color:white;
+}
+
+.hidden{
+  display:none;
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  background:var(--card);
+}
+
+.fade-in{
+  opacity:0;
+  transform:translateY(30px);
+  transition:0.8s;
+}
+
+.fade-in.show{
+  opacity:1;
+  transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Chaitanya</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="toggle-btn" onclick="toggleMode()">Dark</button>
+</header>
+
+<section id="home" class="hero fade-in">
+  <div class="hero-text">
+    <h2>Hello, I'm <span>Chaitanya Jedhe</span></h2>
+    <p>Web Developer | Programmer | Tech Enthusiast</p>
+    <button class="btn">Download Resume</button>
+  </div>
+</section>
+
+<section id="about" class="fade-in">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I am a passionate developer skilled in HTML, CSS, JavaScript, Python and C++.
+      I love building modern web applications and solving real-world problems.
+    </p>
+  </div>
+</section>
+
+<section id="projects" class="fade-in">
+  <h2>Projects</h2>
+
+  <div class="filter-btns">
+    <button onclick="filterProjects('all')">All</button>
+    <button onclick="filterProjects('web')">Web</button>
+    <button onclick="filterProjects('python')">Python</button>
+  </div>
+
+  <div class="projects-grid">
+    <div class="card project web">
+      <h3>Portfolio Website</h3>
+      <p>Modern responsive portfolio using HTML CSS JS.</p>
+    </div>
+
+    <div class="card project python">
+      <h3>Employee Graph System</h3>
+      <p>Python project for employee data visualization.</p>
+    </div>
+
+    <div class="card project web">
+      <h3>College Management</h3>
+      <p>Dynamic website for student management system.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="fade-in">
+  <h2>Contact Me</h2>
+  <div class="card">
+    <p>Email: chaitanya@email.com</p>
+    <p>Phone: +91 XXXXX XXXXX</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Chaitanya Jedhe | All Rights Reserved
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+function filterProjects(category){
+  const projects = document.querySelectorAll(".project");
+  projects.forEach(project=>{
+    if(category === "all"){
+      project.classList.remove("hidden");
+    } else {
+      project.classList.toggle("hidden", !project.classList.contains(category));
+    }
+  });
+}
+
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.2});
+
+document.querySelectorAll(".fade-in").forEach(el=>{
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
